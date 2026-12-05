@@ -1,1 +1,1 @@
-week48.txt,https://drive.google.com/u/0/uc?id=1ion1l-hmCFx4x4pzpHueJCzzC3k5Tk8u&export=download,2026-11-19T16:55:25.737Z
+week50.txt,https://drive.google.com/u/0/uc?id=1vSyoLZNt6K3yZ_n5YSuxqSBuY99LLouO&export=download,2026-12-02T20:49:07.214Z
