@@ -80,18 +80,7 @@ jobs:
               fi
               
               days_to_add=$((row_number/4+1))
-              DAY_OF_YEAR=$(date -d "$(date +%Y)-01-01 +$((var1-1)) weeks +$((days_to_add-1)) days" +%j)
-              DAY_OF_YEAR=${DAY_OF_YEAR#"${DAY_OF_YEAR%%[!0]*}"}
-              
-              YEARCHECK=$(date +%Y)
-              if (( YEARCHECK % 2 == 1 )); then
-                if (( YEARCHECK % 4 == 1 )); then
-                  DAY_OF_YEAR=$((DAY_OF_YEAR+366))
-                else
-                  DAY_OF_YEAR=$((DAY_OF_YEAR+365))
-                fi
-              fi
-              DAY_OF_YEAR=$((DAY_OF_YEAR-3)) # start day offset
+              DAY_OF_YEAR=$(( (weeks_to_add - 1) * 7 + days_to_add - 3 )) # cumulative day of the 2026-2027 cycle
               m_date=$(date -d "2025-12-29 + $((weeks_to_add-1)) week + $((days_to_add-1)) days" +"%Y-%m-%d")
               
               row=$(awk "NR == $row_number" "$filename")
